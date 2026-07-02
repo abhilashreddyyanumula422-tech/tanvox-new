@@ -29,7 +29,7 @@ export default function Portfolio({ currentHash }) {
     case '#portfolio/projects/txhub':
       return <TxHub />;
     case '#portfolio':
-    case '#portfolio-projects':
+    case 'portfolio-projects':
     default:
       return <Projects />;
   }

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { itServicesData, businessServicesData, whyChooseUsData } from './ServicesData';
 import Home from '../Home/Home';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -601,6 +602,17 @@ function ServiceCard({ service, onSelect }) {
 }
 
 export default function Services() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.state?.scrollTo) {
+      const element = document.getElementById(location.state.scrollTo);
+      if (element) {
+        setTimeout(() => element.scrollIntoView({ behavior: 'smooth' }), 100);
+      }
+    }
+  }, [location.state]);
+
   const [selectedService, setSelectedService] = useState(null);
   const [activeCarouselIndex, setActiveCarouselIndex] = useState(0);
   const [hoveredCarouselId, setHoveredCarouselId] = useState(null);

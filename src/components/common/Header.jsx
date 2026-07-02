@@ -1,14 +1,14 @@
 //
 
 import { useState, useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import logo from "../../assets/logo.png";
 
 const portfolioItems = [
   {
     title: "Products",
     desc: "Explore our successful products across industries.",
-    path: "/portfolio",
+    path: "/products",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -402,6 +402,29 @@ export default function Header() {
   const [activeDropdown, setActiveDropdown] = useState(null); // 'portfolio', 'collaboration', 'menu'
   const [expandedMobileAccordions, setExpandedMobileAccordions] = useState({});
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    const path = location.pathname.toLowerCase();
+    
+    if (path === '/' || path === '/home') {
+      setActiveTab('home');
+    } else if (path.startsWith('/about')) {
+      setActiveTab('about');
+    } else if (path.startsWith('/services') || path.startsWith('/solutions') || path.startsWith('/industries') || path.startsWith('/technologies')) {
+      setActiveTab('more');
+    } else if (path.startsWith('/portfolio') || path.startsWith('/products') || path.startsWith('/case-studies') || path.startsWith('/casesstudies') || path.startsWith('/testimonials') || path.startsWith('/terminal')) {
+      setActiveTab('portfolio');
+    } else if (path.startsWith('/collaboration')) {
+      setActiveTab('collaboration');
+    } else if (path.startsWith('/contact')) {
+      setActiveTab('contact');
+    } else if (path.startsWith('/careers') || path.startsWith('/support') || path.startsWith('/menu')) {
+      setActiveTab('menu');
+    } else {
+      setActiveTab(null);
+    }
+  }, [location.pathname]);
 
   const headerRef = useRef(null);
   const hoverTimeoutRef = useRef({});

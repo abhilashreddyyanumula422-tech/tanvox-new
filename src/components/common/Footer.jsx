@@ -1,4 +1,5 @@
 import logo from '../../assets/logo.png';
+import { Link } from 'react-router-dom';
 
 export default function Footer() {
   return (
@@ -6,9 +7,9 @@ export default function Footer() {
       <div className="footer-container">
         {/* Brand Column */}
         <div className="footer-brand-col">
-          <a href="#home" className="footer-logo-link">
+          <Link to="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="footer-logo-link">
             <img src={logo} alt="Tanvox Technologies Logo" className="footer-logo-img" />
-          </a>
+          </Link>
           <p className="footer-brand-desc">
             Empowering businesses through digital innovation, AI & enterprise technology solutions.
             We build scalable, secure, and future-ready solutions that drive growth and create lasting impact.
@@ -46,13 +47,13 @@ export default function Footer() {
         <div className="footer-links-col">
           <h3>Company</h3>
           <ul className="footer-links-list">
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#solutions">Solutions</a></li>
-            <li><a href="#industries">Industries</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#careers">Careers</a></li>
-            <li><a href="#contact">Contact Us</a></li>
+            <li><Link to="/about">About Us</Link></li>
+            <li><Link to="/services">Services</Link></li>
+            <li><Link to="/solutions">Solutions</Link></li>
+            <li><Link to="/industries">Industries</Link></li>
+            <li><Link to="/portfolio">Portfolio</Link></li>
+            <li><Link to="/careers">Careers</Link></li>
+            <li><Link to="/contact">Contact Us</Link></li>
           </ul>
         </div>
 
@@ -60,12 +61,12 @@ export default function Footer() {
         <div className="footer-links-col">
           <h3>Services</h3>
           <ul className="footer-links-list">
-            <li><a href="#services-software">Software Development</a></li>
-            <li><a href="#services-cloud">Cloud Services</a></li>
-            <li><a href="#services-devops">DevOps & Automation</a></li>
-            <li><a href="#services-ai">AI Solutions</a></li>
-            <li><a href="#services-security">Cybersecurity</a></li>
-            <li><a href="#services-managed">Managed IT Services</a></li>
+            <li><Link to="/services" state={{ scrollTo: 'services-software' }}>Software Development</Link></li>
+            <li><Link to="/services" state={{ scrollTo: 'services-cloud' }}>Cloud Services</Link></li>
+            <li><Link to="/services" state={{ scrollTo: 'services-devops' }}>DevOps &amp; Automation</Link></li>
+            <li><Link to="/services" state={{ scrollTo: 'services-ai' }}>AI Solutions</Link></li>
+            <li><Link to="/services" state={{ scrollTo: 'services-security' }}>Cybersecurity</Link></li>
+            <li><Link to="/services" state={{ scrollTo: 'services-managed' }}>Managed IT Services</Link></li>
           </ul>
         </div>
 
@@ -73,12 +74,12 @@ export default function Footer() {
         <div className="footer-links-col">
           <h3>Resources</h3>
           <ul className="footer-links-list">
-            <li><a href="#blog">Blog & Insights</a></li>
-            <li><a href="#cases">Case Studies</a></li>
-            <li><a href="#whitepapers">Whitepapers</a></li>
-            <li><a href="#webinars">Webinars</a></li>
-            <li><a href="#docs">Documentation</a></li>
-            <li><a href="#support">Support</a></li>
+            <li><Link to="/blog">Blog &amp; Insights</Link></li>
+            <li><Link to="/case-studies">Case Studies</Link></li>
+            <li><Link to="/whitepapers">Whitepapers</Link></li>
+            <li><Link to="/webinars">Webinars</Link></li>
+            <li><Link to="/docs">Documentation</Link></li>
+            <li><Link to="/support">Support</Link></li>
           </ul>
         </div>
 
@@ -121,12 +122,12 @@ export default function Footer() {
       <div className="footer-bottom">
         <div className="footer-bottom-container">
           <ul className="footer-legal-links">
-            <li><a href="#privacy">Privacy Policy</a></li>
-            <li><a href="#terms">Terms & Conditions</a></li>
-            <li><a href="#cookies">Cookie Policy</a></li>
-            <li><a href="#disclaimer">Disclaimer</a></li>
-            <li><a href="#security">Security Policy</a></li>
-            <li><a href="#accessibility">Accessibility</a></li>
+            <li><Link to="/privacy">Privacy Policy</Link></li>
+            <li><Link to="/terms">Terms &amp; Conditions</Link></li>
+            <li><Link to="/cookies">Cookie Policy</Link></li>
+            <li><Link to="/disclaimer">Disclaimer</Link></li>
+            <li><Link to="/security">Security Policy</Link></li>
+            <li><Link to="/accessibility">Accessibility</Link></li>
           </ul>
           <p className="footer-copyright">
             &copy; 2026 Tanvox Technologies. All Rights Reserved.
