@@ -1128,7 +1128,7 @@ export default function SupportPage() {
                   support@Tanvox.in
                 </a>
               </div>
-              <div className="sp-ticket-item">
+              {/* <div className="sp-ticket-item">
                 <span className="sp-ticket-label">Support Portal:</span>
                 <a
                   href="https://www.tanvox.in/support"
@@ -1138,7 +1138,7 @@ export default function SupportPage() {
                 >
                   www.tanvox.in/support
                 </a>
-              </div>
+              </div> */}
               <div className="sp-ticket-item">
                 <span className="sp-ticket-label">Phone:</span>
                 <span className="sp-ticket-val">+91-XXXXXXXXXX</span>

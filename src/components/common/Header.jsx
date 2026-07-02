@@ -1,13 +1,14 @@
 //
 
 import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import logo from "../../assets/logo.png";
 
 const portfolioItems = [
   {
     title: "Products",
     desc: "Explore our successful products across industries.",
-    path: "#portfolio-projects",
+    path: "/portfolio",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -28,7 +29,7 @@ const portfolioItems = [
   {
     title: "Case Studies",
     desc: "In-depth analyses of challenges and solutions.",
-    path: "#portfolio-cases",
+    path: "/CasesStudies",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -52,7 +53,7 @@ const portfolioItems = [
   {
     title: "Testimonials",
     desc: "Trusted by businesses worldwide.",
-    path: "#portfolio-testimonials",
+    path: "/testimonials",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -75,7 +76,7 @@ const collaborationItems = [
   {
     title: "Technology Partners",
     desc: "Partnering with leading technology providers.",
-    path: "#collab-tech",
+    path: "/collaboration",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -97,7 +98,7 @@ const collaborationItems = [
   {
     title: "Business Partners",
     desc: "Building strong relationships for mutual growth.",
-    path: "#collab-business",
+    path: "/collaboration",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -119,7 +120,7 @@ const collaborationItems = [
   {
     title: "Strategic Alliances",
     desc: "Alliances that drive innovation and value.",
-    path: "#collab-strategic",
+    path: "/collaboration#collab-strategic",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -139,7 +140,7 @@ const collaborationItems = [
   {
     title: "Become a Partner",
     desc: "Join our partner program and grow with us.",
-    path: "#collab-join",
+    path: "/collaboration#collab-join",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -165,7 +166,7 @@ const menuItems = [
   {
     title: "Careers",
     desc: "Join our team of technology builders.",
-    path: "#menu-careers",
+    path: "/careers",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -186,7 +187,7 @@ const menuItems = [
   {
     title: "Support",
     desc: "Get 24/7 technical assistance.",
-    path: "#menu-support",
+    path: "/support",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -279,19 +280,19 @@ const menuItems = [
   //       strokeLinecap="round"
   //       strokeLinejoin="round"
   //     >
-    //     <polygon points="23 7 16 12 23 17 23 7" />
-    //     <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
-    //   </svg>
-    // ),
-//     color: "#EC4899",
-//   },
- ];
+  //     <polygon points="23 7 16 12 23 17 23 7" />
+  //     <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+  //   </svg>
+  // ),
+  //     color: "#EC4899",
+  //   },
+];
 
 const moreItems = [
   {
     title: "Services",
     desc: "Explore our technology capabilities and offerings.",
-    path: "#services",
+    path: "/services",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -313,7 +314,7 @@ const moreItems = [
   {
     title: "Solutions",
     desc: "Targeted tech solutions for enterprise problems.",
-    path: "#solutions",
+    path: "/solutions",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -334,7 +335,7 @@ const moreItems = [
   {
     title: "Industries",
     desc: "Tailored technology across sectors.",
-    path: "#industries",
+    path: "/industries",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -354,7 +355,7 @@ const moreItems = [
   {
     title: "Technologies",
     desc: "Advanced technologies we use to deliver excellence.",
-    path: "#portfolio-tech",
+    path: "/Technologies",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -376,22 +377,22 @@ const moreItems = [
 ];
 
 const navigationData = [
-  { id: "home", label: "Home", path: "#home" },
-  { id: "about", label: "About Us", path: "#about" },
-  { id: "more", label: "Discover", path: "#more", hasSimpleDropdown: true },
+  { id: "home", label: "Home", path: "/home" },
+  { id: "about", label: "About Us", path: "/about" },
+  { id: "more", label: "Discover", path: "/more", hasSimpleDropdown: true },
   {
     id: "portfolio",
     label: "Portfolio",
-    path: "#portfolio",
+    path: "/portfolio",
     hasMegaMenu: true,
   },
   {
     id: "collaboration",
     label: "Collaboration",
-    path: "#collaboration",
+    path: "/collaboration",
   },
-  { id: "menu", label: "Explore", path: "#menu", hasSimpleDropdown: true },
-  { id: "contact", label: "Contact Us", path: "#contact" },
+  { id: "menu", label: "Explore", path: "/menu", hasSimpleDropdown: true },
+  { id: "contact", label: "Contact Us", path: "/contact" },
 ];
 
 export default function Header() {
@@ -400,6 +401,7 @@ export default function Header() {
   const [activeTab, setActiveTab] = useState("home");
   const [activeDropdown, setActiveDropdown] = useState(null); // 'portfolio', 'collaboration', 'menu'
   const [expandedMobileAccordions, setExpandedMobileAccordions] = useState({});
+  const navigate = useNavigate();
 
   const headerRef = useRef(null);
   const hoverTimeoutRef = useRef({});
@@ -558,11 +560,12 @@ export default function Header() {
         {/* Compact Luxury Logo Lockup Wrapper */}
         <div className="logo-section">
           <a
-            href="#home"
+            href="/home"
             className="logo-container"
-            onClick={() => {
+            onClick={(e) => {
+              e.preventDefault();
               setActiveTab("home");
-              window.location.hash = "#home";
+              navigate("/home");
             }}
             aria-label="Tanvox Technologies Home"
           >
@@ -660,9 +663,9 @@ export default function Header() {
                                         key={sub.title}
                                         href={sub.path}
                                         ref={(el) =>
-                                          (dropdownRefs.current[
-                                            `portfolio-${index}`
-                                          ] = el)
+                                        (dropdownRefs.current[
+                                          `portfolio-${index}`
+                                        ] = el)
                                         }
                                         className="mega-item-link"
                                         style={{
@@ -729,9 +732,9 @@ export default function Header() {
                                         key={sub.title}
                                         href={sub.path}
                                         ref={(el) =>
-                                          (dropdownRefs.current[
-                                            `collaboration-${index}`
-                                          ] = el)
+                                        (dropdownRefs.current[
+                                          `collaboration-${index}`
+                                        ] = el)
                                         }
                                         className="mega-item-link"
                                         style={{
@@ -834,9 +837,9 @@ export default function Header() {
                                   key={sub.title}
                                   href={sub.path}
                                   ref={(el) =>
-                                    (dropdownRefs.current[
-                                      `${item.id}-${index}`
-                                    ] = el)
+                                  (dropdownRefs.current[
+                                    `${item.id}-${index}`
+                                  ] = el)
                                   }
                                   className="simple-dropdown-link"
                                   role="menuitem"

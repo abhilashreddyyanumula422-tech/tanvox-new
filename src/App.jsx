@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import saasHeroIllustration from './assets/heroGlobe.png';
 import Header from './components/common/Header';
 import Home from './pages/Home/Home';
@@ -133,7 +134,64 @@ const Iso42001Icon = () => (
 );
 
 function App() {
-  const [currentHash, setCurrentHash] = useState(window.location.hash || '#home');
+  const location = useLocation();
+  const navigate = useNavigate();
+  const currentPath = location.pathname;
+  const currentHash = location.hash;
+
+  useEffect(() => {
+    // Handle initial load with legacy hash
+    if (window.location.hash && window.location.pathname === '/') {
+      const hash = window.location.hash;
+      const path = hash.replace('#', '/');
+      if (path.startsWith('/portfolio-') || path.startsWith('/portfolio/')) {
+         navigate('/portfolio' + hash, { replace: true });
+      } else if (path.startsWith('/collab-')) {
+         navigate('/collaboration' + hash, { replace: true });
+      } else if (path.startsWith('/menu-')) {
+         navigate('/' + path.substring(6), { replace: true });
+      } else if (path === '/home') {
+         navigate('/', { replace: true });
+      } else if (path.startsWith('/services-')) {
+         navigate('/services' + hash, { replace: true });
+      } else {
+         navigate(path, { replace: true });
+      }
+    }
+  }, [navigate]);
+
+  useEffect(() => {
+    // Global click interceptor for legacy hash links
+    const handleGlobalClick = (e) => {
+      const anchor = e.target.closest('a');
+      if (anchor && anchor.hasAttribute('href')) {
+        const href = anchor.getAttribute('href');
+        
+        if (href.startsWith('http') || href.startsWith('mailto') || href.startsWith('tel') || anchor.hasAttribute('target')) return;
+        
+        if (href.startsWith('#')) {
+          e.preventDefault();
+          const path = href.replace('#', '/');
+          
+          if (path.startsWith('/portfolio-') || path.startsWith('/portfolio/')) {
+             navigate('/portfolio' + href);
+          } else if (path.startsWith('/collab-')) {
+             navigate('/collaboration' + href);
+          } else if (path.startsWith('/menu-')) {
+             navigate('/' + path.substring(6));
+          } else if (path === '/home' || path === '/') {
+             navigate('/');
+          } else if (path.startsWith('/services-')) {
+             navigate('/services' + href);
+          } else {
+             navigate(path);
+          }
+        }
+      }
+    };
+    document.addEventListener('click', handleGlobalClick);
+    return () => document.removeEventListener('click', handleGlobalClick);
+  }, [navigate]);
   const [renntoActiveIndex, setRenntoActiveIndex] = useState(0);
   const [renntoLightboxImg, setRenntoLightboxImg] = useState(null);
   const renntoScreens = [rennto1, rennto2, rennto3, rennto4];
@@ -194,7 +252,7 @@ function App() {
     }
   };
 
-  const isHomePage = ['#home', '', '#consultation', '#proposal', '#get-started', '#journey'].includes(currentHash) || !currentHash.startsWith('#');
+  const isHomePage = ['/home', '/'].includes(currentPath) || currentPath === '';
 
   // JavaScript requestAnimationFrame loop for continuous services scroll
   useEffect(() => {
@@ -374,17 +432,8 @@ function App() {
   }, [txhubScreens.length]);
 
   useEffect(() => {
-    const handleHashChange = () => {
-      // Clean up fallback hash routing
-      const hash = window.location.hash || '#home';
-      setCurrentHash(hash);
-      // Scroll to top on page navigate
-      window.scrollTo(0, 0);
-    };
-
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
+    window.scrollTo(0, 0);
+  }, [currentPath]);
 
   useEffect(() => {
     if (!isHomePage) return;
@@ -609,49 +658,38 @@ function App() {
       tweens.forEach(t => t.kill());
       clearTimeout(refreshTimeout);
     };
-  }, [currentHash]);
+  }, [currentPath]);
 
   const renderContent = () => {
-    if (currentHash && currentHash.startsWith('#case-study/')) {
-      return <Portfolio currentHash={currentHash} />;
+    if (currentPath && currentPath.startsWith('/case-study/')) {
+      return <Portfolio currentHash={currentHash || '#case-study/'} />;
     }
-    switch (currentHash) {
-      case '#about':
+    switch (currentPath) {
+      case '/about':
         return <About />;
-      case '#services':
+      case '/services':
         return <Services />;
-      case '#solutions':
+      case '/solutions':
         return <Solutions />;
-      case '#industries':
+      case '/industries':
         return <Industries />;
-      case '#portfolio':
-      case '#portfolio-projects':
-      case '#portfolio-cases':
-      case '#portfolio-tech':
-      case '#portfolio-testimonials':
-      case '#portfolio/projects/rennto':
-      case '#portfolio/projects/txhub':
-        return <Portfolio currentHash={currentHash} />;
-      case '#collaboration':
-      case '#collab-tech':
-      case '#collab-business':
-      case '#collab-strategic':
-      case '#collab-join':
+      case '/portfolio':
+        return <Portfolio currentHash={currentHash || '#portfolio'} />;
+      case '/collaboration':
         return <Collaboration />;
-      case '#menu':
+      case '/menu':
         return <Menu />;
-      case '#menu-careers':
-      case '#careers':
+      case '/careers':
         return <Careers />;
-      case '#menu-support':
-      case '#support':
+      case '/support':
         return <SupportPage />;
-      case '#contact':
+      case '/contact':
         return <Contact />;
-      case '#home':
+      case '/home':
+      case '/':
       default:
-        if (currentHash.startsWith('#careers/') || currentHash.startsWith('#menu-careers/')) {
-          return <JobDetails currentHash={currentHash} />;
+        if (currentPath.startsWith('/careers/')) {
+          return <JobDetails currentHash={currentHash || '#careers/'} />;
         }
         return (
           <>
@@ -786,7 +824,7 @@ function App() {
                   <div className="services-carousel-track">
                     {/* --- Group 1 --- */}
                     {/* Card 1: Software Development */}
-                    <div className="service-card service-card-blue" onClick={() => window.location.hash = '#services'}>
+                    <div className="service-card service-card-blue" onClick={() => navigate('/services')}>
                       <div className="service-card-image-wrapper">
                         <img src={softwareDevImg} alt="Software Development Services" className="service-card-img" />
                       </div>
@@ -802,7 +840,7 @@ function App() {
                     </div>
    
                     {/* Card 2: Cloud Services */}
-                    <div className="service-card service-card-purple" onClick={() => window.location.hash = '#services'}>
+                    <div className="service-card service-card-purple" onClick={() => navigate('/services')}>
                       <div className="service-card-image-wrapper">
                         <img src={cloudServicesImg} alt="Cloud Services" className="service-card-img" />
                       </div>
@@ -818,7 +856,7 @@ function App() {
                     </div>
    
                     {/* Card 3: DevOps & Automation */}
-                    <div className="service-card service-card-red" onClick={() => window.location.hash = '#services'}>
+                    <div className="service-card service-card-red" onClick={() => navigate('/services')}>
                       <div className="service-card-image-wrapper">
                         <img src={devopsAutomationImg} alt="DevOps & Automation" className="service-card-img" />
                       </div>
@@ -834,7 +872,7 @@ function App() {
                     </div>
    
                     {/* Card 4: AI & Intelligent Automation */}
-                    <div className="service-card service-card-blue" onClick={() => window.location.hash = '#services'}>
+                    <div className="service-card service-card-blue" onClick={() => navigate('/services')}>
                       <div className="service-card-image-wrapper">
                         <img src={aiAutomationImg} alt="AI & Intelligent Automation" className="service-card-img" />
                       </div>
@@ -850,7 +888,7 @@ function App() {
                     </div>
    
                     {/* Card 5: Cybersecurity Services */}
-                    <div className="service-card service-card-purple" onClick={() => window.location.hash = '#services'}>
+                    <div className="service-card service-card-purple" onClick={() => navigate('/services')}>
                       <div className="service-card-image-wrapper">
                         <img src={cybersecurityImg} alt="Cybersecurity Services" className="service-card-img" />
                       </div>
@@ -866,7 +904,7 @@ function App() {
                     </div>
    
                     {/* Card 6: IT Infrastructure Services */}
-                    <div className="service-card service-card-red" onClick={() => window.location.hash = '#services'}>
+                    <div className="service-card service-card-red" onClick={() => navigate('/services')}>
                       <div className="service-card-image-wrapper">
                         <img src={itInfrastructureImg} alt="IT Infrastructure Services" className="service-card-img" />
                       </div>
@@ -882,7 +920,7 @@ function App() {
                     </div>
    
                     {/* Card 7: Managed IT Services */}
-                    <div className="service-card service-card-blue" onClick={() => window.location.hash = '#services'}>
+                    <div className="service-card service-card-blue" onClick={() => navigate('/services')}>
                       <div className="service-card-image-wrapper">
                         <img src={managedItImg} alt="Managed IT Services" className="service-card-img" />
                       </div>
@@ -898,7 +936,7 @@ function App() {
                     </div>
    
                     {/* Card 8: Support & Maintenance */}
-                    <div className="service-card service-card-purple" onClick={() => window.location.hash = '#services'}>
+                    <div className="service-card service-card-purple" onClick={() => navigate('/services')}>
                       <div className="service-card-image-wrapper">
                         <img src={supportMaintenanceImg} alt="Support & Maintenance" className="service-card-img" />
                       </div>
@@ -915,7 +953,7 @@ function App() {
 
                     {/* --- Group 2 (Duplicate for loop) --- */}
                     {/* Card 1: Software Development */}
-                    <div className="service-card service-card-blue" onClick={() => window.location.hash = '#services'}>
+                    <div className="service-card service-card-blue" onClick={() => navigate('/services')}>
                       <div className="service-card-image-wrapper">
                         <img src={softwareDevImg} alt="Software Development Services" className="service-card-img" />
                       </div>
@@ -931,7 +969,7 @@ function App() {
                     </div>
    
                     {/* Card 2: Cloud Services */}
-                    <div className="service-card service-card-purple" onClick={() => window.location.hash = '#services'}>
+                    <div className="service-card service-card-purple" onClick={() => navigate('/services')}>
                       <div className="service-card-image-wrapper">
                         <img src={cloudServicesImg} alt="Cloud Services" className="service-card-img" />
                       </div>
@@ -947,7 +985,7 @@ function App() {
                     </div>
    
                     {/* Card 3: DevOps & Automation */}
-                    <div className="service-card service-card-red" onClick={() => window.location.hash = '#services'}>
+                    <div className="service-card service-card-red" onClick={() => navigate('/services')}>
                       <div className="service-card-image-wrapper">
                         <img src={devopsAutomationImg} alt="DevOps & Automation" className="service-card-img" />
                       </div>
@@ -963,7 +1001,7 @@ function App() {
                     </div>
    
                     {/* Card 4: AI & Intelligent Automation */}
-                    <div className="service-card service-card-blue" onClick={() => window.location.hash = '#services'}>
+                    <div className="service-card service-card-blue" onClick={() => navigate('/services')}>
                       <div className="service-card-image-wrapper">
                         <img src={aiAutomationImg} alt="AI & Intelligent Automation" className="service-card-img" />
                       </div>
@@ -979,7 +1017,7 @@ function App() {
                     </div>
    
                     {/* Card 5: Cybersecurity Services */}
-                    <div className="service-card service-card-purple" onClick={() => window.location.hash = '#services'}>
+                    <div className="service-card service-card-purple" onClick={() => navigate('/services')}>
                       <div className="service-card-image-wrapper">
                         <img src={cybersecurityImg} alt="Cybersecurity Services" className="service-card-img" />
                       </div>
@@ -995,7 +1033,7 @@ function App() {
                     </div>
    
                     {/* Card 6: IT Infrastructure Services */}
-                    <div className="service-card service-card-red" onClick={() => window.location.hash = '#services'}>
+                    <div className="service-card service-card-red" onClick={() => navigate('/services')}>
                       <div className="service-card-image-wrapper">
                         <img src={itInfrastructureImg} alt="IT Infrastructure Services" className="service-card-img" />
                       </div>
@@ -1011,7 +1049,7 @@ function App() {
                     </div>
    
                     {/* Card 7: Managed IT Services */}
-                    <div className="service-card service-card-blue" onClick={() => window.location.hash = '#services'}>
+                    <div className="service-card service-card-blue" onClick={() => navigate('/services')}>
                       <div className="service-card-image-wrapper">
                         <img src={managedItImg} alt="Managed IT Services" className="service-card-img" />
                       </div>
@@ -1027,7 +1065,7 @@ function App() {
                     </div>
    
                     {/* Card 8: Support & Maintenance */}
-                    <div className="service-card service-card-purple" onClick={() => window.location.hash = '#services'}>
+                    <div className="service-card service-card-purple" onClick={() => navigate('/services')}>
                       <div className="service-card-image-wrapper">
                         <img src={supportMaintenanceImg} alt="Support & Maintenance" className="service-card-img" />
                       </div>
@@ -1539,7 +1577,7 @@ function App() {
                 <motion.div 
                   className="directory-column-card card-blue-theme"
                   style={{ cursor: 'pointer' }}
-                  onClick={() => window.location.hash = '#solutions'}
+                  onClick={() => navigate('/solutions')}
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
@@ -1574,7 +1612,7 @@ function App() {
                 <motion.div 
                   className="directory-column-card card-red-theme"
                   style={{ cursor: 'pointer' }}
-                  onClick={() => window.location.hash = '#industries'}
+                  onClick={() => navigate('/industries')}
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
@@ -1608,7 +1646,7 @@ function App() {
                 <motion.div 
                   className="directory-column-card card-purple-theme"
                   style={{ cursor: 'pointer' }}
-                  onClick={() => window.location.hash = '#portfolio-tech'}
+                  onClick={() => navigate('/portfolio#portfolio-tech')}
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
