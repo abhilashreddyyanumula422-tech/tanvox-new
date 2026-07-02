@@ -27,6 +27,28 @@ function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+
+    let pageName = 'Home';
+    if (currentPath === '/' || currentPath === '/home') {
+      pageName = 'Home';
+    } else if (currentPath === '/about') {
+      pageName = 'About Us';
+    } else if (currentPath === '/discover') {
+      pageName = 'Discover';
+    } else if (currentPath === '/portfolio' || currentPath.startsWith('/case-study/') || currentPath === '/products' || currentPath.startsWith('/case-studies') || currentPath === '/testimonials' || currentPath === '/technologies') {
+      pageName = 'Portfolio';
+    } else if (currentPath === '/collaboration') {
+      pageName = 'Collaboration';
+    } else if (currentPath === '/explore') {
+      pageName = 'Explore';
+    } else if (currentPath === '/contact') {
+      pageName = 'Contact Us';
+    } else if (currentPath.length > 1) {
+      const pathPart = currentPath.substring(1).split('/')[0];
+      pageName = pathPart.charAt(0).toUpperCase() + pathPart.slice(1).toLowerCase();
+    }
+    
+    document.title = `${pageName} | Tanvox Technologies`;
   }, [currentPath]);
 
   useEffect(() => {
